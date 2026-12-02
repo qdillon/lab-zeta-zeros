@@ -3,25 +3,45 @@ import matplotlib.pyplot as plt
 
 ESTIMATE_COLORS = {4: "#0072b2", 16: "#cb5012", 64: "#007a59", 256: "#875097"}
 
-
 def plot_prime_count(ax, numbers, counts):
     """Draw the running count, with a jump at each prime."""
-    pass
+    ax.step(numbers, counts, where="post", label="Prime count")
+    ax.set_title("Prime counting staircase")
+    ax.set_xlabel("Number")
+    ax.set_ylabel("Primes up to number")
 
 
 def plot_outputs(ax, values):
     """Trace the complex outputs in order and mark the origin."""
-    pass
+    xs = []
+    ys = []
+    for w in values:
+        xs.append(w.real)
+        ys.append(w.imag)
+    ax.plot(xs, ys)
+    ax.plot(0, 0, "k+", markersize=12)
+    ax.set_aspect("equal")
+    ax.set_title("Zeta outputs")
+    ax.set_xlabel("Real part")
+    ax.set_ylabel("Imaginary part")
 
 
 def plot_inputs(ax, heights):
     """Mark the inputs that send the curve through the origin."""
-    pass
+    ax.axvline(0.5, color="gray")
+    for t in heights:
+        ax.plot(0.5, t, "o", color="C0")
+    ax.set_title("Zeta inputs")
+    ax.set_xlabel("Real part")
+    ax.set_ylabel("Imaginary part")
 
 
 def plot_estimates(axes, numbers, counts, x, estimates):
     """Compare the staircase with one estimate per panel."""
-    pass
+    for ax, n in zip(axes, estimates):
+        plot_prime_count(ax, numbers, counts)
+        draw_estimate(ax, x, estimates[n], n)
+        ax.set_title(f"{n} zeros")
 
 
 def draw_estimate(ax, x, y, n):
